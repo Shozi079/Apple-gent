@@ -67,7 +67,7 @@ body:before{
 
 
 <style id="apple-gent-reference-navigation">
-/* Screenshot-inspired navigation; preserve Apple Gent's existing dark-luxury palette. */
+
 .ag-site-header{
   position:sticky;top:0;z-index:30;
   background:rgba(8,8,8,.91)!important;
@@ -110,7 +110,7 @@ body:before{
 </style>
 
 <style id="apple-gent-header-spacing-update">
-/* Smaller logo at the far left; navigation pushed to the far right. */
+
 .ag-site-header .nav{
   width:100%;max-width:none;margin:0;
   padding:8px clamp(16px,2.6vw,42px);
@@ -131,7 +131,7 @@ body:before{
 </style>
 
 <style id="apple-gent-startup-mobile-fix">
-/* Keep the hero carousel as a true single-slide stack on mobile browsers. */
+
 .showcase { position: relative !important; overflow: hidden !important; isolation: isolate; }
 .showcase-slides { position: absolute !important; inset: 0 !important; display: block !important; overflow: hidden !important; }
 .showcase-slide {
@@ -245,7 +245,7 @@ body:before{
   <div class="ag-social-links" id="agSocialLinks" aria-label="Apple Gent social media and contact links"></div>
  </div>
 </section>
-<!-- WHY SHOP WITH APPLE GENT -->
+
 <section class="wrap section" id="why-us">
  <div class="section-head"><div><div class="kicker">WHY CHOOSE US</div><h2>Why Shop With Apple Gent?</h2><div class="sub">A store built around your technology needs.</div></div></div>
  <div class="ag-trust-layout">
@@ -491,15 +491,14 @@ async function editProduct(id){if(!supabaseClient){showToast("Supabase is unavai
 async function deleteProduct(id){if(!isAdmin||!supabaseClient)return;const {data:current,error:readError}=await supabaseClient.from("products").select("active").eq("id",String(id)).single();if(readError){showToast("Could not read product: "+readError.message);return}const {error}=await supabaseClient.from("products").update({active:!current.active}).eq("id",String(id));if(error){showToast("Could not update product: "+error.message);return}await loadProducts();await loadAdminProducts();showToast("Product visibility updated")}
 document.getElementById("productForm").addEventListener("submit",async e=>{e.preventDefault();if(!isAdmin||!supabaseClient){showToast("Supabase is unavailable. Please refresh.");return}const f=new FormData(e.target),id=String(f.get("id")||""),payload={name:f.get("name"),category:f.get("category"),price:Number(f.get("price")),old_price:Number(f.get("oldPrice")||0),description:f.get("description")||"",image:f.get("image")||"",active:true};let result;if(id)result=await supabaseClient.from("products").update(payload).eq("id",id);else result=await supabaseClient.from("products").insert({...payload,id:"ag-"+Date.now(),featured:false});if(result.error){showToast("Could not save product: "+result.error.message);return}await loadProducts();await loadAdminProducts();resetProductForm();showToast("Online product catalogue updated")});
 
-// Explicitly expose functions used by inline HTML onclick handlers.
-// This also keeps the controls working if the file is opened through a local preview/debugger.
+
 Object.assign(window, {
   openAdminLogin, openCart, openAccount, showAccountTab, customerSignOut, showToast, backdropClose, closeModal, openWhatsAppContact,
   addToCart, buyNow, changeQty, removeCart, openCheckout,
   adminTab, changeOrderStatus, resetProductForm, editProduct, deleteProduct
 });
 
-// Render the built-in catalogue immediately; then replace it with Supabase data when available.
+
 document.getElementById("year").textContent=new Date().getFullYear();
 if(supabaseClient){supabaseClient.auth.getSession().then(({data})=>{currentCustomer=data.session?.user||null;}).catch(console.error);}
 products=defaultProducts.map(p=>({...p}));
@@ -512,7 +511,7 @@ loadProducts().catch(err=>{
 </script>
 
 <style>
-/* APPLE GENT — editorial dark-luxury rotating storefront */
+
 :root{--gold:#d8ad70;--gold2:#f1d5a5;--lux-black:#090909;--lux-panel:#151515}
 body{background:#0b0b0b;color:#f5f2ed}
 body:before{opacity:.16}
@@ -554,7 +553,7 @@ header{background:rgba(8,8,8,.82)!important;border-bottom:1px solid #ffffff12!im
 .product-grid{gap:18px}
 .product-card img{object-fit:contain}
 footer{border-color:#ffffff18!important}
-/* Apple Gent horizontal social/contact strip */
+
 .ag-social-wrap{margin:42px 0 4px;padding:30px 24px;border:1px solid #c99a6240;border-radius:20px;background:linear-gradient(120deg,#171512,#101010 65%,#1b1712);text-align:center;position:relative;overflow:hidden}
 .ag-social-wrap:before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 20%,#e4bd7a0b 50%,transparent 80%);pointer-events:none}
 .ag-social-heading{position:relative;z-index:1}.ag-social-heading h3{margin:8px 0;font-size:clamp(20px,3vw,27px);color:#f5eee3}.ag-social-heading p{margin:0;color:#a9a198;font-size:13px}
@@ -646,7 +645,7 @@ document.addEventListener("DOMContentLoaded",()=>{
 
 
 <style id="apple-gent-mobile-optimisation">
-/* Mobile-first refinements: keep the desktop layout intact. */
+
 @media (max-width: 700px) {
   html { scroll-padding-top: 118px; }
   .wrap { width: min(100% - 28px, 560px); }
